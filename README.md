@@ -79,4 +79,7 @@ The example data are not included in this repository.
 
 ## Author
 
-<!-- Fill in: name, university, department, supervisor, year -->
+**Andreas Konstantinos Bakogiannis** (Ανδρέας Κωνσταντίνος Μπακογιάννης)  
+Diploma thesis, Department of Electrical and Electronics Engineering, University of West Attica, 2026  
+Supervisor: Prof. S. M. Potirakis  
+Contact: andreasbakogiannis@gmail.com
