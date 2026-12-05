@@ -333,12 +333,14 @@ def render_wavelet_analysis(P, meta, panel_a=None, key="wl", default_lo=150, def
     st.markdown("#### Figure (as Figure 4 of Contoyiannis et al. 2025)")
     show_guide = st.checkbox("Show guide line ∝ L⁻ᵖ on panel B (not a fit)", value=True, key=f"{key}_guide")
     fig4 = figure4(P, d_max, scales, Q, R_mean, p_val, panel_a, show_guide)
-    st.plotly_chart(fig4, width="stretch", config=tc.PLOT_CONFIG)
+    st.plotly_chart(fig4, **tc.STRETCH, config=tc.PLOT_CONFIG)
     tc.display_export_options(fig4, f"{file_tag}_figure4", aspect=0.8)
 
-    with st.expander("Diagnostics: Q, λ and R over the whole search range"):
+    # A checkbox instead of an expander: the export panel is itself an expander, and Streamlit
+    # versions before 1.46 (e.g. 1.40.1 on the ELSEM-Net server) do not allow nested expanders.
+    if st.checkbox("Show diagnostics: Q, λ and R over the whole search range", value=False, key=f"{key}_diag"):
         fig_scan = scan_figure(qdf, scales, d_max, prm['q_thr'])
-        st.plotly_chart(fig_scan, width="stretch", config=tc.PLOT_CONFIG)
+        st.plotly_chart(fig_scan, **tc.STRETCH, config=tc.PLOT_CONFIG)
         tc.display_export_options(fig_scan, f"{file_tag}_scan", aspect=1.1)
 
     # Results file

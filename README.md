@@ -1,6 +1,6 @@
-# Python toolboxes for the detection of critical dynamics in time series of complex systems
+# Matlab & Python toolboxes for the detection of critical dynamics in time series of complex systems
 
-Interactive Python toolboxes (Streamlit apps) developed in the framework of the diploma thesis
+Interactive Python toolboxes (Streamlit apps) and equivalent Matlab toolboxes (GUI apps) developed in the framework of the diploma thesis
 *"Εργαλειοθήκες Matlab & Python μεθόδων ανάλυσης χρονοσειρών πολύπλοκων συστημάτων για την ανίχνευση κρίσιμης δυναμικής"*
 (Matlab & Python toolboxes of time-series analysis methods of complex systems for the detection of critical dynamics).
 
@@ -10,14 +10,16 @@ Interactive Python toolboxes (Streamlit apps) developed in the framework of the 
 | `wavelet.py` | MCF followed by the wavelet-based detection of scaling behavior | `streamlit run wavelet.py` |
 | `pna_stsm.py` | Prime-numbers-based algorithm – symbolic time-series method (PNA-STSM) | `streamlit run pna_stsm.py` |
 
-Shared modules:
+The Matlab versions are in the [`matlab/`](matlab) folder (see [Matlab toolboxes](#matlab-toolboxes) below).
+
+Shared Python modules:
 
 - `ts_common.py` – data import, critical-window selection, statistics, histogram, MCF laminar-length analysis and publication-quality figure export, used by all toolboxes.
 - `ts_wavelet.py` – numerical core and user interface of the wavelet-based scaling identification, used by `wavelet.py` and `pna_stsm.py`.
 
 ## Installation
 
-Python 3.10 or newer is required.
+Python 3.8 or newer is required (tested with Python 3.8 / Streamlit 1.40 and Python 3.13 / Streamlit 1.67).
 
 ```bash
 pip install -r requirements.txt
@@ -58,15 +60,41 @@ MCF on a long critical window (> ~100,000 values), automatic proposal of the φ�
 
 Conversion of the time series to a two-symbol (±1) series (directly or with a threshold), quantised magnetic field B_k computed with the prime-numbers-based algorithm (device parameters a, d, I), distribution of the k waiting lengths at the central levels ±0.5, and fit with the MCF function or wavelet-based analysis (the toolbox recommends one of the two from the largest length).
 
+## Matlab toolboxes
+
+The folder [`matlab/`](matlab) contains Matlab versions of the three toolboxes, with the same steps, default values, numerical definitions and results files as the Python versions.
+
+| Start with | Python counterpart |
+|---|---|
+| `MCF` | `mcf.py` |
+| `Wavelet` | `wavelet.py` |
+| `PNA_STSM` | `pna_stsm.py` |
+| `test_toolboxes` | checks the numerical functions against the Python results on the example data |
+
+Keep all `.m` files in one folder (or add the folder to the Matlab path) and type the name of the toolbox in the Command Window, for example:
+
+```matlab
+addpath('matlab')
+MCF
+```
+
+- Requires Matlab R2016b or later; no other toolbox is needed. The fit uses the Curve Fitting Toolbox (`fit`) when it is installed, otherwise a built-in Levenberg–Marquardt solver. Standard errors are computed as in SciPy's `curve_fit` (cov = inv(JᵀJ)·SSE/(n−3)).
+- Tested with Matlab R2026b (MATLAB Online); `test_toolboxes` reports 57 PASS / 0 FAIL against the Python results.
+- The user interface shows the next step in a status bar, marks results as out of date when a setting changes, saves/loads all settings in a `.mat` file and exports all figures (PNG, 300 dpi) and results with one button ("Export all").
+- Matlab and NumPy use different random generators: with added noise, the same seed gives different noise values in the two implementations (same statistics).
+
+More details: [`matlab/README_MATLAB.md`](matlab/README_MATLAB.md).
+
 ## Validation
 
-The toolboxes reproduce the reference examples provided by the thesis supervisor:
+The toolboxes (Python and Matlab) reproduce the reference examples provided by the thesis supervisor:
 
 | Toolbox | Example | Result |
 |---|---|---|
 | MCF | 41 MHz recording, samples 9000–31999, φ₀ = 450, φₗ = 473, L_max = 40 | p₂ = 1.376 ± 0.036, p₃ = 0.020 ± 0.012, R² = 0.9976 |
 | Wavelet | samples 25600–204599, φ₀ = 360, φₗ = 399, Δmax = 368 | Q = 3.62·10⁻⁵, ⟨R⟩ = 0.757, p = 1.28 |
-| PNA-STSM | 3D Ising, MOSFET and EQ time series | p₂ ≈ 1.21 (3D Ising), p₂ ≈ 1.0 (MOSFET) |
+| PNA-STSM | DNA sequence (120,000 symbols) | semilog slopes 0.270 / 0.292 (reference 0.269 / 0.291) |
+| PNA-STSM | 3D Ising, MOSFET | p₂ = 1.21 ± 0.03 (3D Ising), p₂ = 1.01 ± 0.04 (MOSFET, L_max = 21) |
 
 The example data are not included in this repository.
 

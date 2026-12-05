@@ -25,6 +25,19 @@ from PIL import Image
 # For figures meant for the thesis/papers use the "Publication export" panel under each plot.
 PLOT_CONFIG = {'toImageButtonOptions': {'format': 'png', 'scale': 8}}
 
+# Full-width charts. Streamlit >= 1.46 uses width="stretch"; older versions (e.g. 1.40.1, the last
+# version for Python 3.8, installed on the ELSEM-Net server) use use_container_width=True.
+def _stretch_kwargs():
+    try:
+        from packaging.version import Version
+        if Version(st.__version__) >= Version("1.46"):
+            return {"width": "stretch"}
+    except Exception:
+        pass
+    return {"use_container_width": True}
+
+STRETCH = _stretch_kwargs()
+
 # --- Publication export configuration ---
 # Plotly/Kaleido lay figures out in CSS pixels, where 1 inch = 96 px (verified: a 480 px wide
 # figure becomes a 360 pt = 5 in wide PDF page). Using this convention, sizes given in cm and
@@ -755,7 +768,7 @@ def render_statistics_tab(raw_data, section, start_val, end_val, step, min_len=5
     fig_high = apply_plot_style(fig_high)  
     limits_high = render_axis_limits("cw_stats")
     fig_high.update_layout(**limits_high)
-    st.plotly_chart(fig_high, width="stretch", config=PLOT_CONFIG)  
+    st.plotly_chart(fig_high, **STRETCH, config=PLOT_CONFIG)  
     display_export_options(fig_high, "critical_window_plot")  
 
     st.divider()  
@@ -794,7 +807,7 @@ def render_statistics_tab(raw_data, section, start_val, end_val, step, min_len=5
         fig_roll = apply_plot_style(fig_roll)  
         limits_roll = render_axis_limits("roll_stats", has_y2=True)
         fig_roll.update_layout(**limits_roll)
-        st.plotly_chart(fig_roll, width="stretch", config=PLOT_CONFIG)  
+        st.plotly_chart(fig_roll, **STRETCH, config=PLOT_CONFIG)  
         display_export_options(fig_roll, "cumulative_stats_plot", aspect=1.0)  
     else:  
         st.warning("Selection shorter than the window step.")  
@@ -820,7 +833,7 @@ def render_statistics_tab(raw_data, section, start_val, end_val, step, min_len=5
     limits_ac = render_axis_limits("ac_stats")
     fig_ac.update_layout(**limits_ac)
 
-    st.plotly_chart(fig_ac, width="stretch", config=PLOT_CONFIG)  
+    st.plotly_chart(fig_ac, **STRETCH, config=PLOT_CONFIG)  
     display_export_options(fig_ac, "autocorrelation_plot")  
 
 
@@ -943,7 +956,7 @@ def render_histogram_tab(section):
                 st.session_state.phi_0 = selected[0]['x']
                 st.rerun()  # Instantly update phi_0 UI and charts
         else:
-            st.plotly_chart(fig_hist, width="stretch", config=PLOT_CONFIG)
+            st.plotly_chart(fig_hist, **STRETCH, config=PLOT_CONFIG)
         # Export is available in both modes
         display_export_options(fig_hist, "histogram_plot")
 
@@ -1102,7 +1115,7 @@ def render_laminar_tab(data_hist, meta, selectable=False):
                     fig_fit = apply_plot_style(fig_fit)  
                     limits_fit = render_axis_limits(f"lam_fit_{i}", is_log_x=True, is_log_y=True)
                     fig_fit.update_layout(**limits_fit)
-                    st.plotly_chart(fig_fit, width="stretch", config=PLOT_CONFIG)  
+                    st.plotly_chart(fig_fit, **STRETCH, config=PLOT_CONFIG)  
                     display_export_options(fig_fit, f"laminar_fit_phil_{phi_l:g}")  
 
             # 6. Exponents vs phi_l (Fig. 1(d) of Potirakis et al. 2021)
@@ -1144,7 +1157,7 @@ def render_laminar_tab(data_hist, meta, selectable=False):
                         st.session_state.selected_phi_l = float(clicked[0]['x'])  
                         st.rerun()  
                 else:  
-                    st.plotly_chart(fig_sum, width="stretch", config=PLOT_CONFIG)  
+                    st.plotly_chart(fig_sum, **STRETCH, config=PLOT_CONFIG)  
                 display_export_options(fig_sum, "exponents_vs_phil", aspect=1.0)  
 
                 # 7. Numerical results

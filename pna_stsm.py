@@ -194,7 +194,7 @@ if uploaded_file is not None:
                 fig_high = apply_plot_style(fig_high)      
                 limits_high = render_axis_limits("cw_stats")     
                 fig_high.update_layout(**limits_high)     
-                st.plotly_chart(fig_high, width="stretch", config=PLOT_CONFIG)       
+                st.plotly_chart(fig_high, **tc.STRETCH, config=PLOT_CONFIG)       
                 display_export_options(fig_high, "critical_window_stats")      
                        
             # --- Tab 2: Symbolic Time Series Mapping (PNA) ---       
@@ -249,7 +249,7 @@ if uploaded_file is not None:
                     with col_plot1: 
                         limits_hist_two = render_axis_limits("hist_two_symbol") 
                         fig_hist.update_layout(**limits_hist_two) 
-                        st.plotly_chart(fig_hist, width="stretch", config=PLOT_CONFIG)       
+                        st.plotly_chart(fig_hist, **tc.STRETCH, config=PLOT_CONFIG)       
                         display_export_options(fig_hist, "amplitude_distribution_twosymbol")      
                      
                     with col_plot2: 
@@ -299,13 +299,13 @@ if uploaded_file is not None:
                         else:     
                             limits_hist_cont = render_axis_limits("hist_continuous") 
                             fig_hist.update_layout(**limits_hist_cont) 
-                            st.plotly_chart(fig_hist, width="stretch", config=PLOT_CONFIG)       
+                            st.plotly_chart(fig_hist, **tc.STRETCH, config=PLOT_CONFIG)       
                             display_export_options(fig_hist, "amplitude_distribution_continuous")      
  
                     with col_plot2: 
                         limits_quant = render_axis_limits("quant_dist") 
                         fig_quant.update_layout(**limits_quant) 
-                        st.plotly_chart(fig_quant, width="stretch", config=PLOT_CONFIG)       
+                        st.plotly_chart(fig_quant, **tc.STRETCH, config=PLOT_CONFIG)       
                         display_export_options(fig_quant, "quantized_values_distribution")      
  
                 st.divider()       
@@ -334,7 +334,7 @@ if uploaded_file is not None:
                         fig_bk_pos = apply_plot_style(fig_bk_pos)     
                         limits_bk_pos = render_axis_limits("bk_field_pos")     
                         fig_bk_pos.update_layout(**limits_bk_pos)     
-                        st.plotly_chart(fig_bk_pos, width="stretch", config=PLOT_CONFIG)     
+                        st.plotly_chart(fig_bk_pos, **tc.STRETCH, config=PLOT_CONFIG)     
                         display_export_options(fig_bk_pos, "quantized_magnetic_field_pos")     
                              
                     with col_bk2:     
@@ -344,7 +344,7 @@ if uploaded_file is not None:
                         fig_bk_neg = apply_plot_style(fig_bk_neg)     
                         limits_bk_neg = render_axis_limits("bk_field_neg")     
                         fig_bk_neg.update_layout(**limits_bk_neg)     
-                        st.plotly_chart(fig_bk_neg, width="stretch", config=PLOT_CONFIG)     
+                        st.plotly_chart(fig_bk_neg, **tc.STRETCH, config=PLOT_CONFIG)     
                         display_export_options(fig_bk_neg, "quantized_magnetic_field_neg")     
                            
                     st.success(f"Calculated {len(st.session_state.pna_lengths)} central k-waiting lengths. Max Length: {st.session_state.max_len}")       
@@ -495,7 +495,7 @@ if uploaded_file is not None:
                                     fig_fit = apply_plot_style(fig_fit)     
                                     limits_fit = render_axis_limits("mcf_fit_limits", is_log_x=(plot_scale=="Log-Log"), is_log_y=True)     
                                     fig_fit.update_layout(**limits_fit)     
-                                    st.plotly_chart(fig_fit, width="stretch", config=PLOT_CONFIG)       
+                                    st.plotly_chart(fig_fit, **tc.STRETCH, config=PLOT_CONFIG)       
                                     display_export_options(fig_fit, "mcf_fit")      
        
                                     with col_m1:   
